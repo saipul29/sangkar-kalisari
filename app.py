@@ -205,7 +205,7 @@ st.markdown(f"""
     /* Tombol Lokasi / Maps Pojok Kanan Bawah */
     .btn-lokasi-float {{
         position: fixed;
-        bottom: 35px;
+        bottom: 55px;
         right: 18px;
         background: linear-gradient(135deg, #141d96, #090d54);
         color: #ffffff !important;

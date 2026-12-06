@@ -75,7 +75,7 @@ st.markdown(f"""
         margin: 0 0 4px 0;
     }}
 
-    /* Styling khusus input text search bar & dropdown filter di dalam navbar */
+    /* Positioning Search Bar & Selectbox */
     div[data-testid="stTextInput"], div[data-testid="stSelectbox"] {{
         position: fixed !important;
         top: 60px !important;
@@ -83,17 +83,17 @@ st.markdown(f"""
         margin: 0 !important;
     }}
     div[data-testid="stTextInput"] {{
-        left: max(16px, calc(50% - 225px)) !important;
-        width: calc(56% - 18px) !important;
-        max-width: 255px !important;
+        left: max(12px, calc(50% - 225px)) !important;
+        width: calc(55% - 14px) !important;
+        max-width: 250px !important;
     }}
     div[data-testid="stSelectbox"] {{
-        right: max(16px, calc(50% - 225px)) !important;
-        width: calc(44% - 18px) !important;
-        max-width: 185px !important;
+        right: max(12px, calc(50% - 225px)) !important;
+        width: calc(45% - 14px) !important;
+        max-width: 190px !important;
     }}
 
-    /* Menghilangkan latar belakang hitam disisi kiri/belakang search bar */
+    /* Hilangkan background bawaan container Streamlit */
     div[data-testid="stTextInput"] > div,
     div[data-testid="stTextInput"] div[data-baseweb="input"] {{
         background-color: transparent !important;
@@ -101,67 +101,75 @@ st.markdown(f"""
         border: none !important;
     }}
 
-    /* Input Search Bar Bentuk Kotak Rapi & Garis Kedap-Kedip */
+    /* Input Search Bar & Cursor Kedap-Kedip */
     div[data-testid="stTextInput"] input {{
         background-color: #ffffff !important;
         color: #000000 !important;
         caret-color: #000000 !important;
         border-radius: 6px !important;
-        padding: 4px 12px 4px 34px !important;
-        font-size: 0.85rem !important;
+        padding: 4px 8px 4px 30px !important;
+        font-size: 0.80rem !important;
         border: 1px solid #2835c9 !important;
         min-height: 34px !important;
         box-shadow: 0 2px 6px rgba(0,0,0,0.4) !important;
         background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23555555" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>') !important;
         background-repeat: no-repeat !important;
-        background-position: 10px center !important;
-        background-size: 15px 15px !important;
+        background-position: 8px center !important;
+        background-size: 14px 14px !important;
     }}
-    div[data-testid="stTextInput"] input:focus {{
-        caret-color: #000000 !important;
-    }}
-
-    /* Styling Teks Bayangan (Placeholder Search Bar) */
     div[data-testid="stTextInput"] input::placeholder {{
         color: #666666 !important;
         opacity: 1 !important;
     }}
-    div[data-testid="stTextInput"] input::-webkit-input-placeholder {{
-        color: #666666 !important;
-        opacity: 1 !important;
-    }}
-    div[data-testid="stTextInput"] input::-moz-placeholder {{
-        color: #666666 !important;
-        opacity: 1 !important;
-    }}
 
-    /* Filter Box Dropdown Bentuk Kotak Rapi & Font Disesuaikan Untuk HP */
+    /* Override Selectbox (Kotak Utama Filter) di Streamlit Cloud */
+    div[data-testid="stSelectbox"] div[data-baseweb="select"],
     div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {{
         background-color: #ffffff !important;
         color: #000000 !important;
         border-radius: 6px !important;
-        font-size: 0.72rem !important;
-        padding-left: 6px !important;
-        padding-right: 2px !important;
         border: 1px solid #2835c9 !important;
         min-height: 34px !important;
         height: 34px !important;
         box-shadow: 0 2px 6px rgba(0,0,0,0.4) !important;
     }}
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] div {{
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] * {{
+        background-color: transparent !important;
+        color: #000000 !important;
         font-size: 0.72rem !important;
+        white-space: nowrap !important;
     }}
     div[data-testid="stSelectbox"] svg,
     div[data-testid="stSelectbox"] [data-baseweb="icon"] {{
         fill: #000000 !important;
         color: #000000 !important;
     }}
+
+    /* Override Popover List (Menu Dropdown saat diklik di Streamlit Cloud) */
+    div[data-baseweb="popover"],
+    div[data-baseweb="popover"] > div,
+    div[data-baseweb="popover"] ul {{
+        background-color: #ffffff !important;
+        border-radius: 6px !important;
+        border: 1px solid #2835c9 !important;
+    }}
+    div[data-baseweb="popover"] li {{
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }}
+    div[data-baseweb="popover"] li * {{
+        color: #000000 !important;
+    }}
+    div[data-baseweb="popover"] li:hover,
+    div[data-baseweb="popover"] li[aria-selected="true"] {{
+        background-color: #e0e4ff !important;
+    }}
+
     div[data-testid="stTextInput"] label, div[data-testid="stSelectbox"] label {{
         display: none !important;
     }}
 
-    /* Grid Produk Responsif 4 Kolom Laptop & 2 Kolom HP */
+    /* Grid Produk & Layout Navbar di HP */
     @media (max-width: 768px) {{
         div[data-testid="stHorizontalBlock"] {{
             display: grid !important;
@@ -171,13 +179,28 @@ st.markdown(f"""
         div[data-testid="stColumn"] {{
             width: 100% !important;
         }}
-        div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-        div[data-testid="stSelectbox"] div[data-baseweb="select"] span {{
-            font-size: 0.50rem !important;
+        div[data-testid="stTextInput"] {{
+            left: 8px !important;
+            width: calc(55% - 11px) !important;
+            max-width: none !important;
+        }}
+        div[data-testid="stSelectbox"] {{
+            right: 8px !important;
+            width: calc(45% - 11px) !important;
+            max-width: none !important;
+        }}
+        div[data-testid="stTextInput"] input {{
+            font-size: 0.74rem !important;
+            padding: 4px 6px 4px 26px !important;
+            background-position: 6px center !important;
+            background-size: 13px 13px !important;
+        }}
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] * {{
+            font-size: 0.67rem !important;
         }}
     }}
 
-    /* Kartu Produk Ringkas */
+    /* Kartu Produk */
     .kartu-produk {{
         background-color: rgba(28, 28, 28, 0.96);
         padding: 8px;
@@ -224,7 +247,7 @@ st.markdown(f"""
         margin-bottom: 6px;
     }}
 
-    /* Tombol WA Ringkas Logo WhatsApp */
+    /* Tombol WhatsApp */
     .wa-container {{
         display: flex;
         gap: 5px;
@@ -247,7 +270,7 @@ st.markdown(f"""
     }}
     .btn-pesan:hover {{ background-color: #1ebe5d; }}
 
-    /* Styling tombol detail produk agar menyatu dengan kartu */
+    /* Button Lihat Produk */
     div[data-testid="stColumn"] button[key^="btn_prod_"] {{
         background-color: rgba(20, 29, 150, 0.35) !important;
         color: #ffffff !important;
@@ -263,7 +286,7 @@ st.markdown(f"""
         color: #e69c00 !important;
     }}
 
-    /* Tombol Lokasi / Maps Pojok Kanan Bawah */
+    /* Tombol Floating Maps */
     .btn-lokasi-float {{
         position: fixed;
         bottom: 55px;
@@ -354,7 +377,6 @@ def get_foto_url(raw_foto):
     encoded = urllib.parse.quote(raw_foto, safe="")
     return f"https://www.appsheet.com/template/gettablefileurl?appName={NAMA_APP_APPSHEET}&tableName=Katalog_Kandang&fileName={encoded}"
 
-# Fungsi Dialog / Pop-up Produk (Langsung Muncul Tanpa Reload Page)
 try:
     dialog_decorator = st.dialog if hasattr(st, "dialog") else st.experimental_dialog
 except AttributeError:
@@ -377,7 +399,6 @@ def render_detail_content(row):
     link_wa_1 = f"https://wa.me/{NOMOR_WA_ADMIN_1}?text={pesan_url_encoded}"
     link_wa_2 = f"https://wa.me/{NOMOR_WA_ADMIN_2}?text={pesan_url_encoded}"
 
-    # Foto Lebar / Sesuai yang diupload
     st.image(foto_url, use_container_width=True)
     st.markdown(f"<h3 style='margin:10px 0 4px 0; color:#ffffff;'>{nama}</h3>", unsafe_allow_html=True)
     st.markdown(f"<div style='font-size:1.2rem; font-weight:800; color:#e69c00; margin-bottom:4px;'>{harga_format}</div>", unsafe_allow_html=True)

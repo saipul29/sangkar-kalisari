@@ -75,32 +75,89 @@ st.markdown(f"""
         margin: 0 0 4px 0;
     }}
 
-    /* Styling khusus input text search bar Streamlit di dalam navbar */
-    div[data-testid="stTextInput"] {{
+    /* Styling khusus input text search bar & dropdown filter di dalam navbar */
+    div[data-testid="stTextInput"], div[data-testid="stSelectbox"] {{
         position: fixed !important;
         top: 60px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        width: calc(100% - 32px) !important;
-        max-width: 450px !important;
         z-index: 9999 !important;
         margin: 0 !important;
     }}
+    div[data-testid="stTextInput"] {{
+        left: max(16px, calc(50% - 225px)) !important;
+        width: calc(56% - 18px) !important;
+        max-width: 255px !important;
+    }}
+    div[data-testid="stSelectbox"] {{
+        right: max(16px, calc(50% - 225px)) !important;
+        width: calc(44% - 18px) !important;
+        max-width: 185px !important;
+    }}
+
+    /* Menghilangkan latar belakang hitam disisi kiri/belakang search bar */
+    div[data-testid="stTextInput"] > div,
+    div[data-testid="stTextInput"] div[data-baseweb="input"] {{
+        background-color: transparent !important;
+        background: transparent !important;
+        border: none !important;
+    }}
+
+    /* Input Search Bar Bentuk Kotak Rapi & Garis Kedap-Kedip */
     div[data-testid="stTextInput"] input {{
-        background-color: rgba(255, 255, 255, 0.95) !important;
+        background-color: #ffffff !important;
         color: #000000 !important;
-        border-radius: 20px !important;
-        padding: 4px 14px 4px 36px !important;
+        caret-color: #000000 !important;
+        border-radius: 6px !important;
+        padding: 4px 12px 4px 34px !important;
         font-size: 0.85rem !important;
         border: 1px solid #2835c9 !important;
         min-height: 34px !important;
         box-shadow: 0 2px 6px rgba(0,0,0,0.4) !important;
         background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23555555" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>') !important;
         background-repeat: no-repeat !important;
-        background-position: 12px center !important;
-        background-size: 16px 16px !important;
+        background-position: 10px center !important;
+        background-size: 15px 15px !important;
     }}
-    div[data-testid="stTextInput"] label {{
+    div[data-testid="stTextInput"] input:focus {{
+        caret-color: #000000 !important;
+    }}
+
+    /* Styling Teks Bayangan (Placeholder Search Bar) */
+    div[data-testid="stTextInput"] input::placeholder {{
+        color: #666666 !important;
+        opacity: 1 !important;
+    }}
+    div[data-testid="stTextInput"] input::-webkit-input-placeholder {{
+        color: #666666 !important;
+        opacity: 1 !important;
+    }}
+    div[data-testid="stTextInput"] input::-moz-placeholder {{
+        color: #666666 !important;
+        opacity: 1 !important;
+    }}
+
+    /* Filter Box Dropdown Bentuk Kotak Rapi & Font Disesuaikan Untuk HP */
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {{
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border-radius: 6px !important;
+        font-size: 0.72rem !important;
+        padding-left: 6px !important;
+        padding-right: 2px !important;
+        border: 1px solid #2835c9 !important;
+        min-height: 34px !important;
+        height: 34px !important;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.4) !important;
+    }}
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] div {{
+        font-size: 0.72rem !important;
+    }}
+    div[data-testid="stSelectbox"] svg,
+    div[data-testid="stSelectbox"] [data-baseweb="icon"] {{
+        fill: #000000 !important;
+        color: #000000 !important;
+    }}
+    div[data-testid="stTextInput"] label, div[data-testid="stSelectbox"] label {{
         display: none !important;
     }}
 
@@ -113,6 +170,10 @@ st.markdown(f"""
         }}
         div[data-testid="stColumn"] {{
             width: 100% !important;
+        }}
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] span {{
+            font-size: 0.50rem !important;
         }}
     }}
 
@@ -257,9 +318,26 @@ except Exception as e:
     st.stop()
 
 # ==========================================
-# 4. SEARCH BAR DI NAVBAR & FILTER DATA
+# 4. SEARCH BAR & FILTER JENIS KANDANG DI NAVBAR
 # ==========================================
-search_query = st.text_input("Cari Kandang", placeholder="Cari nama sangkar...")
+search_query = st.text_input("Cari Kandang", placeholder="Cari nama kandang...")
+jenis_filter = st.selectbox("Jenis Kandang", ["Pilih Jenis", "Kotak", "Bulat", "Aksesoris"])
+
+def get_jenis_kandang(id_val):
+    digits = "".join(filter(str.isdigit, str(id_val)))
+    if not digits:
+        return "Lainnya"
+    num = int(digits)
+    if num >= 201:
+        return "Aksesoris"
+    elif 100 <= num <= 199:
+        return "Kotak"
+    elif 1 <= num <= 99:
+        return "Bulat"
+    return "Lainnya"
+
+if jenis_filter != "Pilih Jenis":
+    df = df[df["ID_Kandang"].apply(get_jenis_kandang) == jenis_filter]
 
 if search_query:
     df = df[df["Nama_Kandang"].astype(str).str.contains(search_query, case=False, na=False)]

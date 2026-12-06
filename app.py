@@ -84,13 +84,13 @@ st.markdown(f"""
     }}
     div[data-testid="stTextInput"] {{
         left: max(12px, calc(50% - 225px)) !important;
-        width: calc(55% - 14px) !important;
-        max-width: 250px !important;
+        width: calc(54% - 10px) !important;
+        max-width: 245px !important;
     }}
     div[data-testid="stSelectbox"] {{
         right: max(12px, calc(50% - 225px)) !important;
-        width: calc(45% - 14px) !important;
-        max-width: 190px !important;
+        width: calc(46% - 10px) !important;
+        max-width: 195px !important;
     }}
 
     /* Hilangkan background bawaan container Streamlit */
@@ -122,7 +122,13 @@ st.markdown(f"""
         opacity: 1 !important;
     }}
 
-    /* Override Selectbox (Kotak Utama Filter) di Streamlit Cloud */
+    /* Hilangkan Garis Kedap-Kedip (Caret) Khusus Pada Filter Selectbox */
+    div[data-testid="stSelectbox"] input {{
+        caret-color: transparent !important;
+        cursor: pointer !important;
+    }}
+
+    /* Override Selectbox (Kotak Utama Filter) */
     div[data-testid="stSelectbox"] div[data-baseweb="select"],
     div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {{
         background-color: #ffffff !important;
@@ -145,31 +151,32 @@ st.markdown(f"""
         color: #000000 !important;
     }}
 
-    /* Override Popover List (Menu Dropdown saat diklik di Streamlit Cloud) */
+    /* Override Popover List Dropdown Saat Diklik */
     div[data-baseweb="popover"],
     div[data-baseweb="popover"] > div,
-    div[data-baseweb="popover"] ul {{
-        background-color: #ffffff !important;
-        border-radius: 6px !important;
-        border: 1px solid #2835c9 !important;
-    }}
-    div[data-baseweb="popover"] li {{
+    div[data-baseweb="popover"] ul,
+    div[data-baseweb="menu"],
+    div[data-baseweb="menu"] * {{
         background-color: #ffffff !important;
         color: #000000 !important;
     }}
-    div[data-baseweb="popover"] li * {{
+    div[data-baseweb="popover"] li,
+    div[data-baseweb="menu"] li {{
+        background-color: #ffffff !important;
         color: #000000 !important;
     }}
     div[data-baseweb="popover"] li:hover,
-    div[data-baseweb="popover"] li[aria-selected="true"] {{
+    div[data-baseweb="popover"] li[aria-selected="true"],
+    div[data-baseweb="menu"] li:hover {{
         background-color: #e0e4ff !important;
+        color: #000000 !important;
     }}
 
     div[data-testid="stTextInput"] label, div[data-testid="stSelectbox"] label {{
         display: none !important;
     }}
 
-    /* Grid Produk & Layout Navbar di HP */
+    /* Layout Responsif Presisi Untuk HP */
     @media (max-width: 768px) {{
         div[data-testid="stHorizontalBlock"] {{
             display: grid !important;
@@ -181,12 +188,12 @@ st.markdown(f"""
         }}
         div[data-testid="stTextInput"] {{
             left: 8px !important;
-            width: calc(55% - 11px) !important;
+            width: calc(52% - 10px) !important;
             max-width: none !important;
         }}
         div[data-testid="stSelectbox"] {{
             right: 8px !important;
-            width: calc(45% - 11px) !important;
+            width: calc(48% - 10px) !important;
             max-width: none !important;
         }}
         div[data-testid="stTextInput"] input {{

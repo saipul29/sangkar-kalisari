@@ -334,9 +334,7 @@ def get_sort_key(id_val):
     s = str(id_val).strip()
     digits = "".join(filter(str.isdigit, s))
     if digits:
-        # Urut berdasarkan nilai angka murni (001 -> 1, 093 -> 93, 148 -> 148)
         return (0, int(digits), s)
-    # Jika ID hanya berupa huruf tanpa angka (misal: "Bulet hcs"), ditaruh di urutan akhir
     return (1, 999999, s)
 
 @st.cache_data(ttl=10)
@@ -349,10 +347,15 @@ def load_data():
     df["Harga"] = pd.to_numeric(df["Harga"], errors="coerce").fillna(0)
     df["Sisa_Stok"] = pd.to_numeric(df["Sisa_Stok"], errors="coerce").fillna(0)
 
-    # --- BARIS YANG DITAMBAHKAN ---
     df["_sort_key"] = df["ID_Kandang"].apply(get_sort_key)
     df = df.sort_values(by="_sort_key", ascending=True).drop(columns=["_sort_key"]).reset_index(drop=True)
     return df
+
+try:
+    df = load_data()
+except Exception as e:
+    st.error(f"Gagal memuat data dari Google Sheets. Error: {e}")
+    st.stop()
 
 # ==========================================
 # 4. SEARCH BAR & FILTER JENIS KANDANG DI NAVBAR
